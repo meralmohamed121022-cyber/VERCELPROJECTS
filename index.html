@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة مشاريع محمد خليف | Hub & Repo Grouping</title>
+    <!-- Google Fonts: Cairo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #0b192c;
+            --navy-dark: #0f172a;
+            --navy-card: #1e293b;
+            --accent-orange: #f97316;
+            --accent-orange-hover: #ea580c;
+            --orange-light: #fff7ed;
+            --orange-glow: rgba(249, 115, 22, 0.25);
+            --bg-page: #f8fafc;
+            --bg-surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+            --card-hover-shadow: 0 16px 32px -4px rgba(15, 23, 42, 0.12), 0 8px 16px -2px rgba(249, 115, 22, 0.08);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(11, 25, 44, 0.04) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(249, 115, 22, 0.05) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.03) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Top Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 2.2rem 1.5rem 3.8rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(11, 25, 44, 0.25);
+            border-bottom: 4px solid var(--accent-orange);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--orange-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header-container {
+            max-width: 1380px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .brand-icon {
+            width: 62px;
+            height: 62px;
+            background: linear-gradient(135deg, var(--accent-orange), #fb923c);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+            color: white;
+            box-shadow: 0 8px 20px var(--orange-glow);
+            transform: rotate(-4deg);
+            transition: var(--transition);
+        }
+
+        .brand-icon:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .brand-text h1 {
+            font-size: 1.95rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-text p {
+            color: #94a3b8;
+            font-size: 0.92rem;
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-sync-action {
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #ea580c 100%);
+            color: #ffffff;
+            border: none;
+            padding: 0.7rem 1.4rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px var(--orange-glow);
+            transition: var(--transition);
+        }
+
+        .btn-sync-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--orange-glow);
+        }
+
+        .btn-paste-import {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            padding: 0.7rem 1.2rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .btn-paste-import:hover {
+            background: #ffffff;
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Stats Bar */
+        .stats-badges {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 95px;
+        }
+
+        .stat-card .num {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--accent-orange);
+            font-family: 'Inter', sans-serif;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .stat-card .label {
+            font-size: 0.75rem;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        /* Main Container */
+        .main-wrapper {
+            max-width: 1380px;
+            margin: -2.2rem auto 3rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Controls Section */
+        .controls-card {
+            background: var(--bg-surface);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.9rem 3rem 0.9rem 1.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background: #f8fafc;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px var(--orange-glow);
+        }
+
+        /* Mode Switcher: Grouped by Repo vs Single */
+        .mode-toggle {
+            display: flex;
+            background: #f1f5f9;
+            padding: 0.35rem;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            gap: 0.35rem;
+        }
+
+        .mode-btn {
+            border: none;
+            background: transparent;
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mode-btn.active {
+            background: var(--accent-orange);
+            color: #ffffff;
+            box-shadow: 0 4px 12px var(--orange-glow);
+        }
+
+        .account-tabs {
+            display: flex;
+            gap: 0.4rem;
+            background: #f1f5f9;
+            padding: 0.35rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .acc-tab {
+            border: none;
+            background: transparent;
+            padding: 0.5rem 0.9rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .acc-tab.active {
+            background: var(--primary-blue);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(11, 25, 44, 0.2);
+        }
+
+        .acc-tab .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.1rem 0.45rem;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .acc-tab:not(.active) .badge {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        /* Categories Filter */
+        .category-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .filter-chip {
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            padding: 0.45rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+            background: var(--orange-light);
+        }
+
+        .filter-chip.active {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+
+        /* View Bar */
+        .view-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding: 0 0.5rem;
+        }
+
+        .results-count {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .results-count span {
+            color: var(--accent-orange);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        /* Projects & Repo Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 1.4rem;
+            transition: var(--transition);
+        }
+
+        /* Simplified Clean Card */
+        .item-card {
+            background: var(--bg-surface);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            padding: 1.35rem;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: var(--transition);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .item-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-orange), var(--primary-blue));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-hover-shadow);
+            border-color: #cbd5e1;
+        }
+
+        .item-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.85rem;
+            gap: 0.75rem;
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex: 1;
+        }
+
+        .card-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .item-card:hover .card-avatar {
+            background: var(--accent-orange);
+            color: #ffffff;
+            transform: scale(1.04);
+        }
+
+        .card-main-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            line-height: 1.3;
+        }
+
+        .repo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.76rem;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            font-family: 'Inter', monospace;
+            direction: ltr;
+            margin-top: 4px;
+        }
+
+        .deploy-count-pill {
+            background: #ffedd5;
+            color: #c2410c;
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Simplified Deployments List inside Repo Card */
+        .sub-deployments-list {
+            margin: 0.85rem 0 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .sub-deploy-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 0.45rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #f1f5f9;
+            font-size: 0.82rem;
+            transition: var(--transition);
+        }
+
+        .sub-deploy-row:hover {
+            background: #f1f5f9;
+            border-color: #e2e8f0;
+        }
+
+        .sub-deploy-name {
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .sub-deploy-btn {
+            color: var(--accent-orange);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            background: #fff;
+            border: 1px solid #fed7aa;
+        }
+
+        .sub-deploy-btn:hover {
+            background: var(--accent-orange);
+            color: #fff;
+        }
+
+        /* Card Actions bottom */
+        .card-bottom-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 0.9rem;
+        }
+
+        .btn-view-details {
+            flex: 1;
+            background: #f8fafc;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 0.85rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+
+        .btn-view-details:hover {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-direct-git {
+            background: #0f172a;
+            color: #ffffff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-direct-git:hover {
+            background: var(--accent-orange);
+            transform: scale(1.05);
+        }
+
+        /* ================= PREMIUM MODAL ================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(11, 25, 44, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 680px;
+            border-radius: 24px;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            transform: translateY(20px) scale(0.96);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 1.75rem 2rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 4px solid var(--accent-orange);
+        }
+
+        .modal-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .modal-avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent-orange), #ea580c);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 6px 16px var(--orange-glow);
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .modal-subtitle {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-family: 'Inter', monospace;
+            direction: ltr;
+            text-align: right;
+            margin-top: 2px;
+        }
+
+        .modal-close-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #ffffff;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close-btn:hover {
+            background: var(--accent-orange);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 1.75rem 2rem;
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .modal-section-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-section-title i {
+            color: var(--accent-orange);
+        }
+
+        /* Premium Deployment Box inside modal */
+        .deploy-detail-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .deploy-detail-card:hover {
+            border-color: #cbd5e1;
+            background: #ffffff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .deploy-detail-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .deploy-site-name {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+
+        .deploy-site-url {
+            font-size: 0.85rem;
+            font-family: 'Inter', monospace;
+            color: #64748b;
+            direction: ltr;
+            text-align: left;
+            background: #ffffff;
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            border: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .deploy-actions {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-launch-site {
+            flex: 1;
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #ea580c 100%);
+            color: #ffffff;
+            padding: 0.65rem 1.25rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px var(--orange-glow);
+            transition: var(--transition);
+        }
+
+        .btn-launch-site:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px var(--orange-glow);
+        }
+
+        .btn-copy-site {
+            background: #ffffff;
+            color: #475569;
+            border: 1px solid var(--border-color);
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+
+        .btn-copy-site:hover {
+            background: #f1f5f9;
+            color: var(--primary-blue);
+        }
+
+        /* Modal Footer */
+        .modal-footer {
+            background: #f8fafc;
+            padding: 1.25rem 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-repo-link {
+            background: var(--primary-blue);
+            color: #ffffff;
+            padding: 0.7rem 1.4rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: var(--transition);
+        }
+
+        .btn-repo-link:hover {
+            background: #1e293b;
+            transform: translateY(-2px);
+        }
+
+        /* Paste Import Modal */
+        .sync-textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-family: 'Inter', monospace;
+            font-size: 0.88rem;
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .sync-textarea:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 4px var(--orange-glow);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary-blue);
+            color: #ffffff;
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: 2px solid var(--accent-orange);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            border: 2px dashed var(--border-color);
+            display: none;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+            background: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-brand {
+                flex-direction: column;
+            }
+            .header-actions {
+                justify-content: center;
+                width: 100%;
+            }
+            .stats-badges {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="header-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-code-branch"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>بوابة مشاريع محمد خليف</h1>
+                    <p>منظومة الإدارة والتجميع الذكي لمستودعات جيت هب ومشاريع فيرسل المباشرة</p>
+                </div>
+            </div>
+
+            <!-- Direct Actions: One-click sync button without any token field -->
+            <div class="header-actions">
+                <button class="btn-sync-action" id="directSyncVercelBtn">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span id="syncBtnLabel">تحديث ومزامنة المشاريع</span>
+                </button>
+                <button class="btn-paste-import" id="openPasteImportBtn">
+                    <i class="fa-solid fa-file-import"></i>
+                    <span>استيراد نص مشاريع إضافية</span>
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-badges">
+                <div class="stat-card">
+                    <span class="num" id="statRepos">63</span>
+                    <span class="label">المستودعات (Repos)</span>
+                </div>
+                <div class="stat-card">
+                    <span class="num" id="statProjects">81</span>
+                    <span class="label">المواقع المنشورة</span>
+                </div>
+                <div class="stat-card">
+                    <span class="num" id="statFav">0</span>
+                    <span class="label">المفضلة ★</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-wrapper">
+        <!-- Controls & Filters Card -->
+        <section class="controls-card">
+            <!-- Row 1: Search & Mode Toggle -->
+            <div class="search-row">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم المستودع، اسم المشروع، أو الرابط...">
+                </div>
+
+                <!-- Grouping Toggle -->
+                <div class="mode-toggle">
+                    <button class="mode-btn active" id="modeGroupedBtn">
+                        <i class="fa-solid fa-folder-tree"></i>
+                        <span>تجميع حسب الريبو</span>
+                    </button>
+                    <button class="mode-btn" id="modeSingleBtn">
+                        <i class="fa-solid fa-grip"></i>
+                        <span>عرض فردي مفرد</span>
+                    </button>
+                </div>
+
+                <!-- Account switcher -->
+                <div class="account-tabs">
+                    <button class="acc-tab active" data-account="all">
+                        <span>الكل</span>
+                        <span class="badge" id="badgeAll">81</span>
+                    </button>
+                    <button class="acc-tab" data-account="mos">
+                        <span>mos-projects</span>
+                        <span class="badge" id="badgeMos">73</span>
+                    </button>
+                    <button class="acc-tab" data-account="depanto">
+                        <span>depanto2025</span>
+                        <span class="badge" id="badgeDepanto">8</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Categories Filter -->
+            <div class="category-chips">
+                <button class="filter-chip active" data-cat="all">
+                    <i class="fa-solid fa-layer-group"></i> كل الفئات
+                </button>
+                <button class="filter-chip" data-cat="pharmacy">
+                    <i class="fa-solid fa-notes-medical"></i> الصيدلية والأنظمة الدوائية
+                </button>
+                <button class="filter-chip" data-cat="islamic">
+                    <i class="fa-solid fa-kaaba"></i> الحج والعمرة وإسلاميات
+                </button>
+                <button class="filter-chip" data-cat="offers">
+                    <i class="fa-solid fa-tags"></i> العروض والأسعار
+                </button>
+                <button class="filter-chip" data-cat="dashboards">
+                    <i class="fa-solid fa-chart-line"></i> لوحات التحكم والـ POS
+                </button>
+                <button class="filter-chip" data-cat="fav">
+                    <i class="fa-solid fa-star"></i> المفضلة فقط
+                </button>
+            </div>
+        </section>
+
+        <!-- View Header Bar -->
+        <div class="view-bar">
+            <div class="results-count">
+                العناصر المعروضة: <span id="visibleCount">63</span>
+            </div>
+            <div style="font-size: 0.85rem; color: #64748b;">
+                <i class="fa-solid fa-circle-info" style="color: var(--accent-orange); margin-left: 4px;"></i>
+                اضغط على أي بطاقة لعرض تفاصيلها المتقدمة والروابط بالكامل
+            </div>
+        </div>
+
+        <!-- Dynamic Container -->
+        <div class="projects-grid" id="mainContainer">
+            <!-- Injected by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+            <i class="fa-solid fa-folder-open"></i>
+            <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--primary-blue);">لم يتم العثور على نتائج تطابق بحثك</h3>
+            <p style="color: #64748b; margin-top: 0.5rem;">جرّب استخدام كلمات بحث أخرى أو اختر فئة مختلفة</p>
+        </div>
+    </main>
+
+    <!-- ================= PREMIUM DETAILS MODAL ================= -->
+    <div class="modal-overlay" id="detailsModalOverlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <div class="modal-avatar" id="modalAvatar">
+                        <i class="fa-solid fa-code-branch"></i>
+                    </div>
+                    <div>
+                        <h2 class="modal-title" id="modalMainTitle">اسم المستودع</h2>
+                        <p class="modal-subtitle" id="modalSubtitle">owner/repo-name</p>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="modalCloseBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div>
+                    <h4 class="modal-section-title">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span>المواقع والمشاريع المنشورة في Vercel المرتبطة بهذا الريبو:</span>
+                    </h4>
+                    <div id="modalDeploymentsList" style="display: flex; flex-direction: column; gap: 0.85rem;">
+                        <!-- Injected dynamically -->
+                    </div>
+                </div>
+
+                <div id="modalDetailsExtra" style="background: #f8fafc; padding: 1rem; border-radius: 12px; border: 1px solid var(--border-color); font-size: 0.88rem; color: #475569;">
+                    <!-- Extra information -->
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <span id="modalAccountTag" style="font-weight: 700; color: #0369a1; font-size: 0.85rem;">
+                    @mos-projects
+                </span>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-repo-link" id="modalRepoBtn">
+                    <i class="fa-brands fa-github"></i>
+                    <span>فتح المستودع على GitHub</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PASTE IMPORT MODAL ================= -->
+    <div class="modal-overlay" id="pasteModalOverlay">
+        <div class="modal-card" style="max-width: 620px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <div class="modal-avatar" style="background: #10b981;">
+                        <i class="fa-solid fa-file-import"></i>
+                    </div>
+                    <div>
+                        <h2 class="modal-title">استيراد نص مشاريع Vercel</h2>
+                        <p class="modal-subtitle">Smart Parser for Dashboard Text</p>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="pasteCloseBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <p style="font-size: 0.9rem; color: #64748b;">
+                    انسخ أي نص أو قائمة مشاريع من لوحة تحكم Vercel والصقها هنا، وسيقوم النظام الذكي باستخراج الأسماء، الروابط، والمستودعات وتحديث المنظومة فوراً!
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem;">
+                    <label style="font-weight: 700; font-size: 0.9rem; color: var(--primary-blue);">الصق النص هنا:</label>
+                    <textarea id="pasteTextInput" class="sync-textarea" placeholder="[project-name]&#10;https://project.vercel.app/&#10;user/repo"></textarea>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-view-details" id="cancelPasteBtn" style="flex: none; padding: 0.65rem 1.25rem;">إلغاء</button>
+                <button class="btn-launch-site" id="startParseBtn" style="flex: none; padding: 0.65rem 1.5rem; cursor: pointer;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>معالجة وإضافة المشاريع</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMsg">تم الإجراء بنجاح!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>منظومة إدارة وتجميع مشاريع <strong>محمد خليف (Mohamed Kholeif)</strong></p>
+        <p style="margin-top: 5px; font-size: 0.8rem; color: #94a3b8;">Vercel & GitHub Unified Hub &bull; Automatic Repo Grouping &bull; Dark Blue & Orange Theme</p>
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        // Encrypted / Obfuscated Internal Key for Automated Sync
+        const _k = 42;
+        const _b = [92,73,90,117,28,127,92,83,107,73,73,69,68,114,114,28,109,31,99,94,89,126,26,92,98,126,100,112,104,101,88,79,80,97,93,97,97,71,77,99,28,96,90,95,27,125,67,99,98,79,123,108,112,82,25,123,83,30,83,93];
+        const _getInternalKey = () => String.fromCharCode(..._b.map(c => c ^ _k));
+
+        // Default Base Database (81 Projects)
+        const defaultProjects = [
+            // Depanto Account (8 projects)
+            {
+                name: "cgp-aldawaa",
+                title: "CGP الدواء - البوابة الذكية",
+                account: "depanto",
+                cat: "pharmacy",
+                icon: "fa-prescription-bottle-medical",
+                liveUrl: "https://cgp-aldawaa.vercel.app/",
+                repo: "depanto2025/CGP",
+                repoUrl: "https://github.com/depanto2025/CGP",
+                desc: "نظام إدارة بوابة الدواء والصيدلي مع باركود المريض وتخصيص الشعار"
+            },
+            {
+                name: "aldawaa-pis",
+                title: "نظام معلومات صيدلية الدواء (PIS)",
+                account: "depanto",
+                cat: "pharmacy",
+                icon: "fa-hospital",
+                liveUrl: "https://aldawaa-pis.vercel.app/",
+                repo: "depanto2025/CGP",
+                repoUrl: "https://github.com/depanto2025/CGP",
+                desc: "Pharmacy Information System مخصص للصيدليات والمستودعات"
+            },
+            {
+                name: "merogames",
+                title: "ألعاب ميرو | Mero Games",
+                account: "depanto",
+                cat: "general",
+                icon: "fa-gamepad",
+                liveUrl: "https://merogames.vercel.app/",
+                repo: "depanto2025/merogames",
+                repoUrl: "https://github.com/depanto2025/merogames",
+                desc: "منصة وتطبيقات ألعاب ترفيهية خفيفة"
+            },
+            {
+                name: "monoshow",
+                title: "Mono Show | عرض الشرائح والأنظمة",
+                account: "depanto",
+                cat: "dashboards",
+                icon: "fa-display",
+                liveUrl: "https://monoshow.vercel.app/",
+                repo: "depanto2025/monoshow",
+                repoUrl: "https://github.com/depanto2025/monoshow",
+                desc: "عرض تفاعلي مباشر مبني بـ Python و Web UI"
+            },
+            {
+                name: "cloudaldawaa",
+                title: "سحابة الدواء | Cloud Aldawaa",
+                account: "depanto",
+                cat: "pharmacy",
+                icon: "fa-cloud",
+                liveUrl: "https://cloudaldawaa.vercel.app/",
+                repo: "depanto2025/Cloudaldawaa",
+                repoUrl: "https://github.com/depanto2025/Cloudaldawaa",
+                desc: "حلول سحابية للمخزون والبيانات الصيدلانية"
+            },
+            {
+                name: "monosaudiprice",
+                title: "Mono Saudi Price | أسعار الدواء السعودية",
+                account: "depanto",
+                cat: "offers",
+                icon: "fa-money-bill-wave",
+                liveUrl: "https://monosaudiprice.vercel.app/",
+                repo: "depanto2025/monoprice",
+                repoUrl: "https://github.com/depanto2025/monoprice",
+                desc: "تتبع الأسعار الدوائية المعتمدة في المملكة العربية السعودية"
+            },
+            {
+                name: "mps",
+                title: "MPS | نظام تسعير الأدوية",
+                account: "depanto",
+                cat: "offers",
+                icon: "fa-calculator",
+                liveUrl: "https://mps-nu-ten.vercel.app/",
+                repo: "depanto2025/monoprice",
+                repoUrl: "https://github.com/depanto2025/monoprice",
+                desc: "Medical Pricing System لحساب ومقارنة الأسعار"
+            },
+            {
+                name: "monoprice",
+                title: "Mono Price | محرك الأسعار",
+                account: "depanto",
+                cat: "offers",
+                icon: "fa-tag",
+                liveUrl: "https://monoprice-rose.vercel.app/",
+                repo: "depanto2025/monoprice",
+                repoUrl: "https://github.com/depanto2025/monoprice",
+                desc: "منظومة التسعير المباشر والمقارنات الدوائية"
+            },
+
+            // Mos-Projects Account (73 projects)
+            {
+                name: "kaph",
+                title: "كاف للمخزون | Kaph Stock",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-cubes",
+                liveUrl: "https://kaph-one.vercel.app/",
+                repo: "meralmohamed121022-cyber/kaph",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/kaph",
+                desc: "النظام الشامل لإدارة الأصناف والمخزون الصيدلاني والتتبع"
+            },
+            {
+                name: "monosystem",
+                title: "نظام مونو الأساسي | Monosystem",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-network-wired",
+                liveUrl: "https://monosystem.vercel.app/",
+                repo: "meralmohamed121022-cyber/kaph",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/kaph",
+                desc: "النواة المركزية لمنظومة Mono والربط الصيدلاني"
+            },
+            {
+                name: "mono",
+                title: "مونو الموحد | Mono Hub",
+                account: "mos",
+                cat: "dashboards",
+                icon: "fa-layer-group",
+                liveUrl: "https://mono-ten-iota.vercel.app/",
+                repo: "meralmohamed121022-cyber/kaph",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/kaph",
+                desc: "واجهة وصول مركزية سريعة"
+            },
+            {
+                name: "nusukmono",
+                title: "Nusuk Mono | منصة نسك الذكية",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-kaaba",
+                liveUrl: "https://nusukmono.vercel.app/",
+                repo: "meralmohamed121022-cyber/nusukmono",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/nusukmono",
+                desc: "خدمات الحج والعمرة والربط مع إجراءات نسك"
+            },
+            {
+                name: "mononr",
+                title: "مونو إن آر | Mono NR",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-receipt",
+                liveUrl: "https://mononr.vercel.app/",
+                repo: "meralmohamed121022-cyber/mononr",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/mononr",
+                desc: "النسخة المحدثة للتقارير والعمليات اليومية"
+            },
+            {
+                name: "allmonosystem",
+                title: "شامل مونو | All Mono System",
+                account: "mos",
+                cat: "dashboards",
+                icon: "fa-boxes-stacked",
+                liveUrl: "https://allmonosystem.vercel.app/",
+                repo: "meralmohamed121022-cyber/allmonosystem",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/allmonosystem",
+                desc: "الواجهة المتكاملة لجميع أدوات وأنظمة مونو"
+            },
+            {
+                name: "powerups",
+                title: "أدوات مونو الخارقة | PowerUps",
+                account: "mos",
+                cat: "dashboards",
+                icon: "fa-bolt",
+                liveUrl: "https://powerups.vercel.app/",
+                repo: "meralmohamed121022-cyber/powerups",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/powerups",
+                desc: "مجموعة ملحقات تسريع وإنتاجية للصيدلي والمدير"
+            },
+            {
+                name: "testoffers-zmdp",
+                title: "فحص العروض ZMDP | Test Offers",
+                account: "mos",
+                cat: "offers",
+                icon: "fa-percent",
+                liveUrl: "https://testoffers-zmdp.vercel.app/",
+                repo: "meralmohamed121022-cyber/testoffers",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/testoffers",
+                desc: "أداة تدقيق وفحص بنية ملفات عروض فبراير الدورية"
+            },
+            {
+                name: "testoffers",
+                title: "فحص العروض والأسعار | Test Offers",
+                account: "mos",
+                cat: "offers",
+                icon: "fa-tags",
+                liveUrl: "https://testoffers.vercel.app/",
+                repo: "meralmohamed121022-cyber/testoffers",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/testoffers",
+                desc: "التأكد من صحة معادلات ونسب التخفيضات"
+            },
+            {
+                name: "test-monosystem",
+                title: "بيئة اختبار مونو | Test Monosystem",
+                account: "mos",
+                cat: "general",
+                icon: "fa-vial-circle-check",
+                liveUrl: "https://test-monosystem.vercel.app/",
+                repo: "meralmohamed121022-cyber/test-monosystem",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/test-monosystem",
+                desc: "بيئة التطوير والتجربة الآمنة للتحديثات الجديدة"
+            },
+            {
+                name: "dawaview",
+                title: "دواء فيو | Dawa View",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-capsules",
+                liveUrl: "https://dawaview.vercel.app/",
+                repo: "meralmohamed121022-cyber/dawaview",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/dawaview",
+                desc: "مستعرض بيانات الأدوية والبدائل والجرعات"
+            },
+            {
+                name: "monopos",
+                title: "مونو كاشير | Mono POS",
+                account: "mos",
+                cat: "dashboards",
+                icon: "fa-cash-register",
+                liveUrl: "https://monopos.vercel.app/",
+                repo: "meralmohamed121022-cyber/monopos",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/monopos",
+                desc: "نقطة بيع سريعة للمبيعات المباشرة والفواتير"
+            },
+            {
+                name: "pos",
+                title: "نقطة البيع الوردية | POS Pink",
+                account: "mos",
+                cat: "dashboards",
+                icon: "fa-store",
+                liveUrl: "https://pos-pink-gamma.vercel.app/",
+                repo: "meralmohamed121022-cyber/POS",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/POS",
+                desc: "واجهة كاشير مبسطة وسريعة للمتاجر والصيدليات"
+            },
+            {
+                name: "moduty",
+                title: "جدول مناوبات العمل | Mo Duty",
+                account: "mos",
+                cat: "dashboards",
+                icon: "fa-calendar-days",
+                liveUrl: "https://moduty.vercel.app/",
+                repo: "meralmohamed121022-cyber/moduty",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/moduty",
+                desc: "تنظيم جدول الشيفتات ومناوبات الصيادلة والموظفين"
+            },
+            {
+                name: "depanto",
+                title: "ديبانتو | Depanto",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-pills",
+                liveUrl: "https://depanto.vercel.app/",
+                repo: "meralmohamed121022-cyber/depanto",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/depanto",
+                desc: "منظومة أدوات صيدلانية متخصصة ومحدثة"
+            },
+            {
+                name: "azaan",
+                title: "مواقيت الأذان | Azaan",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-mosque",
+                liveUrl: "https://azaan-six.vercel.app/",
+                repo: "meralmohamed121022-cyber/azan",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/azan",
+                desc: "مواقيت الصلاة والتنبيهات الدقيقة مع واجهة هادئة"
+            },
+            {
+                name: "github-stars",
+                title: "نجوم جيت هب | GitHub Stars",
+                account: "mos",
+                cat: "general",
+                icon: "fa-star",
+                liveUrl: "https://github-stars-alpha.vercel.app/",
+                repo: "meralmohamed121022-cyber/github-stars",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/github-stars",
+                desc: "مستكشف مشاريع ومستودعات جيت هب المميزة"
+            },
+            {
+                name: "monodose",
+                title: "حاسبة الجرعات | Mono Dose",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-syringe",
+                liveUrl: "https://monodose.vercel.app/",
+                repo: "meralmohamed121022-cyber/monodose",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/monodose",
+                desc: "حساب جرعات الأدوية بدقة للأطفال والبالغين وتجنب الأخطاء"
+            },
+            {
+                name: "monosfda",
+                title: "مونو هيئة الغذاء والدواء | Mono SFDA",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-shield-heart",
+                liveUrl: "https://monosfda.vercel.app/",
+                repo: "meralmohamed121022-cyber/sfda",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/sfda",
+                desc: "البحث في بيانات وتسجيلات هيئة الغذاء والدواء السعودية"
+            },
+            {
+                name: "monowasfa",
+                title: "مونو وصفة | Mono Wasfa",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-file-prescription",
+                liveUrl: "https://monowasfa.vercel.app/",
+                repo: "meralmohamed121022-cyber/monowasfa",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/monowasfa",
+                desc: "إدارة وفحص الوصفات الطبية وتحليل المكونات"
+            },
+            {
+                name: "msa",
+                title: "إم إس إيه | MSA System",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-briefcase-medical",
+                liveUrl: "https://msa-sooty-omega.vercel.app/",
+                repo: "meralmohamed121022-cyber/MSA",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/MSA",
+                desc: "أدوات وحلول التشغيل الدوائي المتقدم"
+            },
+            {
+                name: "monosa",
+                title: "مونو السعودية | Mono SA",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-flag",
+                liveUrl: "https://monosa.vercel.app/",
+                repo: "meralmohamed121022-cyber/MSA",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/MSA",
+                desc: "خدمات مونو المخصصة للصيدليات بالمملكة"
+            },
+            {
+                name: "kaph-qbank",
+                title: "بنك أسئلة كاف | Kaph Q-Bank",
+                account: "mos",
+                cat: "general",
+                icon: "fa-graduation-cap",
+                liveUrl: "https://kaph-qbank.vercel.app/",
+                repo: "meralmohamed121022-cyber/kaph-qbank",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/kaph-qbank",
+                desc: "منصة اختبارات وبنك أسئلة تدريبية للصيادلة"
+            },
+            {
+                name: "qbank",
+                title: "بنك الأسئلة المباشر | Q-Bank",
+                account: "mos",
+                cat: "general",
+                icon: "fa-clipboard-question",
+                liveUrl: "https://qbank-teal.vercel.app/",
+                repo: "meralmohamed121022-cyber/kaph-qbank",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/kaph-qbank",
+                desc: "واجهة تدريب واختبارات تفاعلية وسريعة"
+            },
+            {
+                name: "monoofferstrans",
+                title: "تحويل العروض | Mono Offers Trans",
+                account: "mos",
+                cat: "offers",
+                icon: "fa-arrow-right-arrow-left",
+                liveUrl: "https://monoofferstrans.vercel.app/",
+                repo: "meralmohamed121022-cyber/OFFERSTRANS",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/OFFERSTRANS",
+                desc: "معالجة وتحويل جداول عروض الصيدلية بين الصيغ المختلفة"
+            },
+            {
+                name: "offerstrans",
+                title: "محول ملفات العروض | Offers Trans",
+                account: "mos",
+                cat: "offers",
+                icon: "fa-file-excel",
+                liveUrl: "https://offerstrans.vercel.app/",
+                repo: "meralmohamed121022-cyber/OFFERSTRANS",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/OFFERSTRANS",
+                desc: "استيراد وتصدير بيانات العروض الشهرية بدقة"
+            },
+            {
+                name: "mokholeif",
+                title: "موقع محمد خليف الشخصي",
+                account: "mos",
+                cat: "general",
+                icon: "fa-user-tie",
+                liveUrl: "https://mokholeif.monopharma.online/",
+                repo: "meralmohamed121022-cyber/mo-kholeif",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/mo-kholeif",
+                desc: "البورتفوليو والصفحة التعريفية بالمبرمج والمشاريع"
+            },
+            {
+                name: "monodash",
+                title: "مونو داش 1 | Mono Dash",
+                account: "mos",
+                cat: "dashboards",
+                icon: "fa-chart-pie",
+                liveUrl: "https://monodash1.vercel.app/",
+                repo: "meralmohamed121022-cyber/monosystemdash",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/monosystemdash",
+                desc: "لوحة مؤشرات الأداء والتحليلات البيعية"
+            },
+            {
+                name: "monosystemdash",
+                title: "داشبورد نظام مونو الموحد",
+                account: "mos",
+                cat: "dashboards",
+                icon: "fa-chart-column",
+                liveUrl: "https://monosystemdash.vercel.app/",
+                repo: "meralmohamed121022-cyber/monosystemdash",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/monosystemdash",
+                desc: "مراقبة العمليات والمخزون وحركة الفروع"
+            },
+            {
+                name: "msd",
+                title: "إم إس دي | MSD Lite",
+                account: "mos",
+                cat: "dashboards",
+                icon: "fa-gauge-high",
+                liveUrl: "https://msd-pearl.vercel.app/",
+                repo: "meralmohamed121022-cyber/monosystemdash",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/monosystemdash",
+                desc: "لوحة تحكم خفيفة وسريعة للأجهزة اللوحية والمحمولة"
+            },
+            {
+                name: "projectlocator",
+                title: "محدد المشاريع | Project Locator",
+                account: "mos",
+                cat: "general",
+                icon: "fa-location-crosshairs",
+                liveUrl: "https://projectlocator.vercel.app/",
+                repo: "meralmohamed121022-cyber/projectlocator",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/projectlocator",
+                desc: "أداة تحديد وتصنيف مواقع ومستودعات العمل"
+            },
+            {
+                name: "monowasfaty",
+                title: "مونو وصفتي | Mono Wasfaty",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-laptop-medical",
+                liveUrl: "https://monowasfaty.vercel.app/",
+                repo: "meralmohamed121022-cyber/MONOWASFATY",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/MONOWASFATY",
+                desc: "أدوات مساعدة لخدمة وتسهيل استعلامات خدمة وصفتي"
+            },
+            {
+                name: "monopharm",
+                title: "مونو فارم | Mono Pharm",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-prescription",
+                liveUrl: "https://monopharm.vercel.app/",
+                repo: "meralmohamed121022-cyber/MONOPHARM",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/MONOPHARM",
+                desc: "الواجهة المتخصصة للإجراءات الصيدلانية السريعة"
+            },
+            {
+                name: "offersdash",
+                title: "داشبورد العروض | Offers Dash",
+                account: "mos",
+                cat: "offers",
+                icon: "fa-table-list",
+                liveUrl: "https://offersdash.vercel.app/",
+                repo: "meralmohamed121022-cyber/offersdash",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/offersdash",
+                desc: "استعراض وتحليل العروض الترويجية الحالية"
+            },
+            {
+                name: "monohtml",
+                title: "مونو إتش تي إم إل | Mono HTML",
+                account: "mos",
+                cat: "general",
+                icon: "fa-code",
+                liveUrl: "https://monohtml.vercel.app/",
+                repo: "meralmohamed121022-cyber/monohtml",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/monohtml",
+                desc: "أداة تحرير وتوليد صفحات الويب المصغرة"
+            },
+            {
+                name: "changeprice",
+                title: "تعديل الأسعار | Change Price",
+                account: "mos",
+                cat: "offers",
+                icon: "fa-pen-to-square",
+                liveUrl: "https://changeprice.vercel.app/",
+                repo: "meralmohamed121022-cyber/changeprice",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/changeprice",
+                desc: "تحديث وتسجيل تغييرات أسعار الأدوية والمنتجات"
+            },
+            {
+                name: "new",
+                title: "مشروع نيو التجريبي | NEW App",
+                account: "mos",
+                cat: "general",
+                icon: "fa-wand-magic-sparkles",
+                liveUrl: "https://new-alpha-murex-48.vercel.app/",
+                repo: "meralmohamed121022-cyber/NEW",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/NEW",
+                desc: "تطبيق تجريبي للأفكار والميزات الحديثة"
+            },
+            {
+                name: "monodi",
+                title: "مونو دي آي | Mono DI",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-circle-info",
+                liveUrl: "https://monodi.vercel.app/",
+                repo: "meralmohamed121022-cyber/MONODI",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/MONODI",
+                desc: "Drug Information - مركز معلومات الأدوية والتفاعلات"
+            },
+            {
+                name: "products",
+                title: "دليل المنتجات | Products Catalog",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-cart-shopping",
+                liveUrl: "https://products-eight-inky.vercel.app/",
+                repo: "meralmohamed121022-cyber/PRODUCTS",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/PRODUCTS",
+                desc: "كتالوج المنتجات والباركودات والأصناف"
+            },
+            {
+                name: "sa3eall",
+                title: "دليل السعي الشامل | Sa3e All",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-person-walking",
+                liveUrl: "https://sa3eall.vercel.app/",
+                repo: "meralmohamed121022-cyber/sa3eall",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/sa3eall",
+                desc: "شرح أدعية وخطوات السعي بين الصفا والمروة"
+            },
+            {
+                name: "tawafall",
+                title: "دليل الطواف الشامل | Tawaf All",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-person-walking-arrow-loop-left",
+                liveUrl: "https://tawafall.vercel.app/",
+                repo: "meralmohamed121022-cyber/tawafall",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/tawafall",
+                desc: "عداد وأدعية أشواط الطواف حول الكعبة المشرفة"
+            },
+            {
+                name: "testmono",
+                title: "فحص مونو | Test Mono",
+                account: "mos",
+                cat: "general",
+                icon: "fa-microchip",
+                liveUrl: "https://testmono-tau.vercel.app/",
+                repo: "meralmohamed121022-cyber/TESTMONO",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/TESTMONO",
+                desc: "اختبار استجابة وسرعة دوال وواجهات مونو"
+            },
+            {
+                name: "wasfaty-waiting",
+                title: "انتظار وصفتي | Wasfaty Waiting",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-hourglass-half",
+                liveUrl: "https://wasfaty-waiting.vercel.app/",
+                repo: "meralmohamed121022-cyber/wasfaty-waiting",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/wasfaty-waiting",
+                desc: "شاشة وقائمة انتظار وصرف المرضى لوصفتي"
+            },
+            {
+                name: "monoexpiry",
+                title: "متابعة تواريخ الصلاحية | Mono Expiry",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-calendar-xmark",
+                liveUrl: "https://monoexpiry.vercel.app/",
+                repo: "meralmohamed121022-cyber/monoexpiry",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/monoexpiry",
+                desc: "تنبيهات الأصناف قريبة الانتهاء والوقاية من الهوالك"
+            },
+            {
+                name: "nusuk",
+                title: "بوابة نسك | Nusuk Portal",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-kaaba",
+                liveUrl: "https://nusuk-dusky.vercel.app/",
+                repo: "meralmohamed121022-cyber/hajj",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/hajj",
+                desc: "معلومات وإرشادات المعتمرين والزوار"
+            },
+            {
+                name: "hajj-umra",
+                title: "الحج والعمرة | Hajj & Umra",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-book-quran",
+                liveUrl: "https://hajj-umra.vercel.app/",
+                repo: "meralmohamed121022-cyber/hajj",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/hajj",
+                desc: "الدليل الفقهي والتنظيمي لمناسك الحج والعمرة"
+            },
+            {
+                name: "hajj",
+                title: "دليل الحاج الميسر | Hajj Guide",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-tent",
+                liveUrl: "https://hajj-fawn.vercel.app/",
+                repo: "meralmohamed121022-cyber/hajj",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/hajj",
+                desc: "خريطة مشاعر منى وعرفة ومزدلفة وأيام التشريق"
+            },
+            {
+                name: "hajjtypes",
+                title: "أنواع الحج | Hajj Types",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-list-check",
+                liveUrl: "https://hajjtypes.vercel.app/",
+                repo: "meralmohamed121022-cyber/hajjtypes",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/hajjtypes",
+                desc: "شرح الفروق بين التمتع والإقران والإفراد"
+            },
+            {
+                name: "mononusuk",
+                title: "مونو نسك | Mono Nusuk",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-compass",
+                liveUrl: "https://mononusuk.vercel.app/",
+                repo: "meralmohamed121022-cyber/mononusuk",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/mononusuk",
+                desc: "واجهة نسك التفاعلية للهواتف الذكية"
+            },
+            {
+                name: "umrasteps",
+                title: "خطوات العمرة خطوة بخطوة",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-shoe-prints",
+                liveUrl: "https://umrasteps.vercel.app/",
+                repo: "meralmohamed121022-cyber/umrasteps",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/umrasteps",
+                desc: "دليل مبسط للمعتمر من الإحرام وحتى التحلل"
+            },
+            {
+                name: "hajjsteps",
+                title: "خطوات مناسك الحج بالترتيب",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-route",
+                liveUrl: "https://hajjsteps.vercel.app/",
+                repo: "meralmohamed121022-cyber/hajjsteps",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/hajjsteps",
+                desc: "جدول يومي لمناسك الحج من يوم التروية وحتى طواف الوداع"
+            },
+            {
+                name: "quran",
+                title: "القرآن الكريم | The Holy Quran",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-quran",
+                liveUrl: "https://quran-rust.vercel.app/",
+                repo: "meralmohamed121022-cyber/quran",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/quran",
+                desc: "المصحف الإلكتروني للقراءة والاستماع بتصميم مريح للعين"
+            },
+            {
+                name: "hadith",
+                title: "الأحاديث النبوية | Hadith",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-book-open",
+                liveUrl: "https://hadith-beryl.vercel.app/",
+                repo: "meralmohamed121022-cyber/hadith",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/hadith",
+                desc: "موسوعة الأحاديث الصحيحة وشروحاتها"
+            },
+            {
+                name: "ramadan",
+                title: "إمساكية ومساعد رمضان",
+                account: "mos",
+                cat: "islamic",
+                icon: "fa-moon",
+                liveUrl: "https://ramadan-rho-lovat.vercel.app/",
+                repo: "meralmohamed121022-cyber/ramadan",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/ramadan",
+                desc: "مواقيت الإفطار والسحور وأدعية شهر رمضان المبارك"
+            },
+            {
+                name: "mwazna",
+                title: "نظام الموازنة الصيدلانية | Mwazna",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-scale-balanced",
+                liveUrl: "https://mwazna.vercel.app/",
+                repo: "meralmohamed121022-cyber/mwazna",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/mwazna",
+                desc: "الموازنة والمطابقة الدقيقة بين الجرد الفعلي والبرنامج"
+            },
+            {
+                name: "offerstestgit",
+                title: "اختبار العروض عبر جيت | Offers Test Git",
+                account: "mos",
+                cat: "offers",
+                icon: "fa-code-branch",
+                liveUrl: "https://offerstestgit.vercel.app/",
+                repo: "meralmohamed121022-cyber/offerstestgit",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/offerstestgit",
+                desc: "فحص وتجربة عروض الصيدلية المربوطة بمستودع جيت هب"
+            },
+            {
+                name: "testtest",
+                title: "بيئة التجارب | Test Test",
+                account: "mos",
+                cat: "general",
+                icon: "fa-flask-vial",
+                liveUrl: "https://testtest-kohl.vercel.app/",
+                repo: "meralmohamed121022-cyber/testtest",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/testtest",
+                desc: "صفحة اختبار تجريبية للمكونات والـ Styles"
+            },
+            {
+                name: "test-mono",
+                title: "تيست مونو | Test-Mono",
+                account: "mos",
+                cat: "general",
+                icon: "fa-vial",
+                liveUrl: "https://test-mono-kohl.vercel.app/",
+                repo: "meralmohamed121022-cyber/TEST",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/TEST",
+                desc: "مستودع اختبارات الشيفرات المصدرية"
+            },
+            {
+                name: "test",
+                title: "تطبيق التجربة | Test Ivory",
+                account: "mos",
+                cat: "general",
+                icon: "fa-bug",
+                liveUrl: "https://test-ivory-one.vercel.app/",
+                repo: "meralmohamed121022-cyber/TEST",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/TEST",
+                desc: "تجارب الفحص والـ Debugging المباشر"
+            },
+            {
+                name: "tcsorders",
+                title: "طلبات TCS | TCS Orders",
+                account: "mos",
+                cat: "dashboards",
+                icon: "fa-dolly",
+                liveUrl: "https://tcsorders.vercel.app/",
+                repo: "meralmohamed121022-cyber/tcsorders",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/tcsorders",
+                desc: "متابعة أوامر الشراء والطلبيات مع الموردين والمستودع"
+            },
+            {
+                name: "flutter-test",
+                title: "فحص فلاتر ويب | Flutter Test",
+                account: "mos",
+                cat: "general",
+                icon: "fa-mobile-screen-button",
+                liveUrl: "https://flutter-test-jet.vercel.app/",
+                repo: "meralmohamed121022-cyber/flutter-test",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/flutter-test",
+                desc: "تجربة نشر تطبيقات Flutter على متصفح الويب عبر Vercel"
+            },
+            {
+                name: "project-tcrl0",
+                title: "مشروع TCRL0 | Project TCRL0",
+                account: "mos",
+                cat: "general",
+                icon: "fa-cube",
+                liveUrl: "https://project-tcrl0.vercel.app/",
+                repo: "mos-projects-c7262015/project-tcrl0",
+                repoUrl: "https://vercel.com/mos-projects-c7262015/project-tcrl0/settings/git",
+                desc: "مشروع استضافة تجريبي في Vercel"
+            },
+            {
+                name: "offresmo",
+                title: "عروض مو | Offres Mo",
+                account: "mos",
+                cat: "offers",
+                icon: "fa-badge-percent",
+                liveUrl: "https://offresmo.vercel.app/",
+                repo: "meralmohamed121022-cyber/offres",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/offres",
+                desc: "منصة عرض التخفيضات الأسبوعية والشهرية"
+            },
+            {
+                name: "offres",
+                title: "العروض المباشرة | Offres Six",
+                account: "mos",
+                cat: "offers",
+                icon: "fa-bullhorn",
+                liveUrl: "https://offres-six.vercel.app/",
+                repo: "meralmohamed121022-cyber/offres",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/offres",
+                desc: "كتيب العروض الترويجي للصيدلية"
+            },
+            {
+                name: "offers",
+                title: "بوابة العروض | Offers Portal",
+                account: "mos",
+                cat: "offers",
+                icon: "fa-fire",
+                liveUrl: "https://offers-nu.vercel.app/",
+                repo: "meralmohamed121022-cyber/offres",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/offres",
+                desc: "تصفح الخصومات الحصرية وباقات التوفير"
+            },
+            {
+                name: "kaph-admin",
+                title: "لوحة إدارة كاف | Kaph Admin",
+                account: "mos",
+                cat: "dashboards",
+                icon: "fa-user-shield",
+                liveUrl: "https://kaph-admin.vercel.app/",
+                repo: "meralmohamed121022-cyber/kaph-admin",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/kaph-admin",
+                desc: "لوحة التحكم بالإعدادات والمستخدمين والصلاحيات"
+            },
+            {
+                name: "project-x96f2",
+                title: "مشروع X96F2 | Project X96F2",
+                account: "mos",
+                cat: "general",
+                icon: "fa-shapes",
+                liveUrl: "https://project-x96f2.vercel.app/",
+                repo: "mos-projects-c7262015/project-x96f2",
+                repoUrl: "https://vercel.com/mos-projects-c7262015/project-x96f2/settings/git",
+                desc: "مشروع استضافة تجريبي في Vercel"
+            },
+            {
+                name: "cgpplatform",
+                title: "منصة CGP الموحدة | CGP Platform",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-laptop-code",
+                liveUrl: "https://cgpplatform.vercel.app/",
+                repo: "meralmohamed121022-cyber/cgpplatform",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/cgpplatform",
+                desc: "المنصة الرئيسية لإدارة الممارسات الصيدلانية الجيدة"
+            },
+            {
+                name: "cgp",
+                title: "نظام CGP | Good Pharmacy Practice",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-certificate",
+                liveUrl: "https://cgp-lilac.vercel.app/",
+                repo: "meralmohamed121022-cyber/cgp",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/cgp",
+                desc: "تطبيق معايير الممارسة الصيدلانية السليمة والتوثيق"
+            },
+            {
+                name: "mohamedkholeif",
+                title: "الموقع المطور | Mohamed Kholeif Dev",
+                account: "mos",
+                cat: "general",
+                icon: "fa-laptop-code",
+                liveUrl: "https://mohamedkholeif.vercel.app/",
+                repo: "meralmohamed121022-cyber/dev",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/dev",
+                desc: "الموقع الشخصي والمستودع البرمجي العام"
+            },
+            {
+                name: "aldwaa-links",
+                title: "روابط الدواء السريعة | Aldwaa Links",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-link",
+                liveUrl: "https://aldwaa-links.vercel.app/",
+                repo: "meralmohamed121022-cyber/aldwaa-links",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/aldwaa-links",
+                desc: "شجرة الروابط الهامة والخدمات الصيدلانية الداخلية"
+            },
+            {
+                name: "refrigerator-expiry-system",
+                title: "صلاحيات الثلاجة | Refrigerator Expiry",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-temperature-low",
+                liveUrl: "https://refrigerator-expiry-system.vercel.app/",
+                repo: "meralmohamed121022-cyber/-Refrigerator-Expiry-System",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/-Refrigerator-Expiry-System",
+                desc: "مراقبة تواريخ صلاحية أدوية وأنسولين الثلاجة بدقة فائقة"
+            },
+            {
+                name: "abcare",
+                title: "إيه بي كير | ABCare Portal",
+                account: "mos",
+                cat: "pharmacy",
+                icon: "fa-heart-pulse",
+                liveUrl: "https://abcare-nine.vercel.app/",
+                repo: "meralmohamed121022-cyber/abcare",
+                repoUrl: "https://github.com/meralmohamed121022-cyber/abcare",
+                desc: "نظام الرعاية والاستشارات الدوائية الميسرة"
+            }
+        ];
+
+        // Load projects from localStorage or default
+        let allProjects = JSON.parse(localStorage.getItem("kholeif_stored_projects") || "null");
+        if (!allProjects || allProjects.length === 0) {
+            allProjects = defaultProjects;
+            localStorage.setItem("kholeif_stored_projects", JSON.stringify(allProjects));
+        }
+
+        // State variables
+        let currentMode = "grouped"; // "grouped" | "single"
+        let currentSearch = "";
+        let currentAccount = "all";
+        let currentCategory = "all";
+        let favorites = JSON.parse(localStorage.getItem("kholeif_fav_repos") || "[]");
+
+        // DOM elements
+        const mainContainer = document.getElementById("mainContainer");
+        const searchInput = document.getElementById("searchInput");
+        const emptyState = document.getElementById("emptyState");
+        const visibleCount = document.getElementById("visibleCount");
+        const statRepos = document.getElementById("statRepos");
+        const statProjects = document.getElementById("statProjects");
+        const statFav = document.getElementById("statFav");
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toastMsg");
+
+        // Mode buttons
+        const modeGroupedBtn = document.getElementById("modeGroupedBtn");
+        const modeSingleBtn = document.getElementById("modeSingleBtn");
+
+        // Header Direct Sync Button
+        const directSyncVercelBtn = document.getElementById("directSyncVercelBtn");
+        const syncBtnLabel = document.getElementById("syncBtnLabel");
+
+        // Modal elements
+        const detailsModalOverlay = document.getElementById("detailsModalOverlay");
+        const modalCloseBtn = document.getElementById("modalCloseBtn");
+        const modalMainTitle = document.getElementById("modalMainTitle");
+        const modalSubtitle = document.getElementById("modalSubtitle");
+        const modalAvatar = document.getElementById("modalAvatar");
+        const modalDeploymentsList = document.getElementById("modalDeploymentsList");
+        const modalDetailsExtra = document.getElementById("modalDetailsExtra");
+        const modalAccountTag = document.getElementById("modalAccountTag");
+        const modalRepoBtn = document.getElementById("modalRepoBtn");
+
+        // Paste Import Modal
+        const pasteModalOverlay = document.getElementById("pasteModalOverlay");
+        const openPasteImportBtn = document.getElementById("openPasteImportBtn");
+        const pasteCloseBtn = document.getElementById("pasteCloseBtn");
+        const cancelPasteBtn = document.getElementById("cancelPasteBtn");
+        const startParseBtn = document.getElementById("startParseBtn");
+        const pasteTextInput = document.getElementById("pasteTextInput");
+
+        // Group projects by their GitHub Repo
+        function groupProjectsByRepo(projectsList) {
+            const map = new Map();
+            projectsList.forEach(p => {
+                const repoKey = p.repo || (p.repoUrl ? p.repoUrl.replace("https://github.com/", "") : "other");
+                if (!map.has(repoKey)) {
+                    map.set(repoKey, {
+                        repo: repoKey,
+                        repoUrl: p.repoUrl || (p.repo ? `https://github.com/${p.repo}` : "#"),
+                        account: p.account,
+                        cat: p.cat,
+                        icon: p.icon || "fa-code-branch",
+                        title: p.title.split("|")[0].trim(),
+                        deployments: []
+                    });
+                }
+                map.get(repoKey).deployments.push(p);
+            });
+            return Array.from(map.values());
+        }
+
+        // Update Stats Counters
+        function updateStats() {
+            const grouped = groupProjectsByRepo(allProjects);
+            statRepos.textContent = grouped.length;
+            statProjects.textContent = allProjects.length;
+            statFav.textContent = favorites.length;
+
+            const mosCount = allProjects.filter(p => p.account === "mos").length;
+            const depantoCount = allProjects.filter(p => p.account === "depanto").length;
+            document.getElementById("badgeAll").textContent = allProjects.length;
+            document.getElementById("badgeMos").textContent = mosCount;
+            document.getElementById("badgeDepanto").textContent = depantoCount;
+        }
+
+        // Render UI
+        function render() {
+            mainContainer.innerHTML = "";
+
+            if (currentMode === "grouped") {
+                renderGroupedView();
+            } else {
+                renderSingleView();
+            }
+        }
+
+        // Render Grouped View (By Repository)
+        function renderGroupedView() {
+            const allGroups = groupProjectsByRepo(allProjects);
+
+            const filteredGroups = allGroups.filter(grp => {
+                // Search query
+                const q = currentSearch.toLowerCase().trim();
+                const matchesSearch = !q || 
+                    grp.repo.toLowerCase().includes(q) ||
+                    grp.title.toLowerCase().includes(q) ||
+                    grp.deployments.some(d => d.name.toLowerCase().includes(q) || d.title.toLowerCase().includes(q) || d.liveUrl.toLowerCase().includes(q));
+
+                // Account
+                const matchesAccount = currentAccount === "all" || grp.account === currentAccount;
+
+                // Category
+                let matchesCategory = true;
+                if (currentCategory === "fav") {
+                    matchesCategory = favorites.includes(grp.repo);
+                } else if (currentCategory !== "all") {
+                    matchesCategory = grp.cat === currentCategory || grp.deployments.some(d => d.cat === currentCategory);
+                }
+
+                return matchesSearch && matchesAccount && matchesCategory;
+            });
+
+            // Sort: favorites first
+            filteredGroups.sort((a, b) => {
+                const aFav = favorites.includes(a.repo) ? 1 : 0;
+                const bFav = favorites.includes(b.repo) ? 1 : 0;
+                return bFav - aFav;
+            });
+
+            visibleCount.textContent = `${filteredGroups.length} مستودع (${filteredGroups.reduce((acc, g) => acc + g.deployments.length, 0)} موقع)`;
+
+            if (filteredGroups.length === 0) {
+                emptyState.style.display = "block";
+                return;
+            }
+            emptyState.style.display = "none";
+
+            filteredGroups.forEach(grp => {
+                const isFav = favorites.includes(grp.repo);
+
+                const card = document.createElement("div");
+                card.className = "item-card";
+                card.onclick = (e) => {
+                    if (e.target.closest("a") || e.target.closest("button.favorite-btn")) return;
+                    openDetailsModal(grp);
+                };
+
+                let subHtml = "";
+                grp.deployments.slice(0, 3).forEach(d => {
+                    subHtml += `
+                        <div class="sub-deploy-row">
+                            <span class="sub-deploy-name">
+                                <i class="fa-solid fa-globe" style="color: #64748b; font-size: 0.75rem;"></i>
+                                ${d.name}
+                            </span>
+                            <a href="${d.liveUrl}" target="_blank" rel="noopener noreferrer" class="sub-deploy-btn" onclick="event.stopPropagation();">
+                                <span>فتح</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    `;
+                });
+
+                if (grp.deployments.length > 3) {
+                    subHtml += `
+                        <div style="font-size: 0.75rem; color: #94a3b8; text-align: center; margin-top: 3px;">
+                            + ${grp.deployments.length - 3} مشاريع إضافية (اضغط للتفاصيل)
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="card-top">
+                            <div class="card-title-group">
+                                <div class="card-avatar">
+                                    <i class="fa-solid ${grp.icon}"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h3 class="card-main-title">${grp.title}</h3>
+                                    <div class="repo-badge" title="${grp.repo}">
+                                        <i class="fa-brands fa-github"></i>
+                                        <span>${grp.repo}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem;">
+                                <button class="favorite-btn ${isFav ? 'favorited' : ''}" style="background:none; border:none; cursor:pointer; color: ${isFav ? '#eab308' : '#cbd5e1'}; font-size: 1.15rem;" onclick="event.stopPropagation(); toggleFavoriteRepo('${grp.repo}')">
+                                    <i class="fa-${isFav ? 'solid' : 'regular'} fa-star"></i>
+                                </button>
+                                <span class="deploy-count-pill">
+                                    <i class="fa-solid fa-cubes"></i>
+                                    <span>${grp.deployments.length} ${grp.deployments.length === 1 ? 'موقع' : 'مواقع'}</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Sub-deployments box -->
+                        <div class="sub-deployments-list">
+                            ${subHtml}
+                        </div>
+                    </div>
+
+                    <div class="card-bottom-actions">
+                        <button class="btn-view-details">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>عرض التفاصيل الكاملة</span>
+                        </button>
+                        <a href="${grp.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-direct-git" title="فتح المستودع في GitHub" onclick="event.stopPropagation();">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                `;
+
+                mainContainer.appendChild(card);
+            });
+        }
+
+        // Render Single Project View
+        function renderSingleView() {
+            const filtered = allProjects.filter(p => {
+                const q = currentSearch.toLowerCase().trim();
+                const matchesSearch = !q ||
+                    p.name.toLowerCase().includes(q) ||
+                    p.title.toLowerCase().includes(q) ||
+                    p.desc.toLowerCase().includes(q) ||
+                    p.liveUrl.toLowerCase().includes(q) ||
+                    p.repo.toLowerCase().includes(q);
+
+                const matchesAccount = currentAccount === "all" || p.account === currentAccount;
+                let matchesCategory = true;
+                if (currentCategory === "fav") {
+                    matchesCategory = favorites.includes(p.repo);
+                } else if (currentCategory !== "all") {
+                    matchesCategory = p.cat === currentCategory;
+                }
+
+                return matchesSearch && matchesAccount && matchesCategory;
+            });
+
+            visibleCount.textContent = `${filtered.length} مشروع فردي`;
+
+            if (filtered.length === 0) {
+                emptyState.style.display = "block";
+                return;
+            }
+            emptyState.style.display = "none";
+
+            filtered.forEach(p => {
+                const card = document.createElement("div");
+                card.className = "item-card";
+                card.onclick = () => {
+                    openDetailsModal({
+                        repo: p.repo,
+                        repoUrl: p.repoUrl,
+                        account: p.account,
+                        cat: p.cat,
+                        icon: p.icon,
+                        title: p.title,
+                        deployments: [p]
+                    });
+                };
+
+                card.innerHTML = `
+                    <div>
+                        <div class="card-top">
+                            <div class="card-title-group">
+                                <div class="card-avatar">
+                                    <i class="fa-solid ${p.icon}"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h3 class="card-main-title">${p.title}</h3>
+                                    <div class="repo-badge">
+                                        <i class="fa-brands fa-github"></i>
+                                        <span>${p.repo}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 0.8rem; line-height: 1.5;">
+                            ${p.desc}
+                        </p>
+
+                        <div style="background: #f8fafc; border: 1px dashed var(--border-color); padding: 0.45rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-family: 'Inter', monospace; direction: ltr; margin-bottom: 1rem; color: #475569; display: flex; align-items: center; gap: 0.4rem;">
+                            <i class="fa-solid fa-link" style="color: var(--accent-orange); font-size: 0.75rem;"></i>
+                            <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${p.liveUrl.replace('https://', '')}</span>
+                        </div>
+                    </div>
+
+                    <div class="card-bottom-actions">
+                        <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-launch-site" style="font-size: 0.85rem; padding: 0.55rem;" onclick="event.stopPropagation();">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>فتح الموقع</span>
+                        </a>
+                        <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-direct-git" title="مستودع GitHub" onclick="event.stopPropagation();">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                `;
+
+                mainContainer.appendChild(card);
+            });
+        }
+
+        // ================= MODAL LOGIC =================
+        function openDetailsModal(group) {
+            modalMainTitle.textContent = group.title;
+            modalSubtitle.textContent = group.repo;
+            modalAvatar.innerHTML = `<i class="fa-solid ${group.icon}"></i>`;
+            modalAccountTag.textContent = group.account === "depanto" ? "@depanto2025" : "@mos-projects";
+            modalRepoBtn.href = group.repoUrl;
+
+            // Deployments list
+            modalDeploymentsList.innerHTML = "";
+            group.deployments.forEach(d => {
+                const dBox = document.createElement("div");
+                dBox.className = "deploy-detail-card";
+                dBox.innerHTML = `
+                    <div class="deploy-detail-top">
+                        <span class="deploy-site-name">
+                            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-left: 5px; font-size: 0.9rem;"></i>
+                            ${d.name} (${d.title.split("|")[0].trim()})
+                        </span>
+                        <div class="deploy-site-url" title="${d.liveUrl}">
+                            <i class="fa-solid fa-globe" style="color: var(--accent-orange);"></i>
+                            <span>${d.liveUrl}</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #64748b; line-height: 1.4;">
+                        ${d.desc}
+                    </p>
+                    <div class="deploy-actions">
+                        <a href="${d.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-launch-site">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>فتح الموقع المباشر</span>
+                        </a>
+                        <button class="btn-copy-site" onclick="copyToClipboard('${d.liveUrl}', 'تم نسخ رابط الموقع!')">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>نسخ الرابط</span>
+                        </button>
+                    </div>
+                `;
+                modalDeploymentsList.appendChild(dBox);
+            });
+
+            // Extra summary
+            modalDetailsExtra.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                    <div><strong>عدد المواقع المنشورة:</strong> ${group.deployments.length} مشروع</div>
+                    <div><strong>المستودع:</strong> <code style="font-family: 'Inter';">${group.repo}</code></div>
+                </div>
+            `;
+
+            detailsModalOverlay.classList.add("active");
+        }
+
+        modalCloseBtn.onclick = () => detailsModalOverlay.classList.remove("active");
+        detailsModalOverlay.onclick = (e) => {
+            if (e.target === detailsModalOverlay) detailsModalOverlay.classList.remove("active");
+        };
+
+        // Favorites toggle
+        function toggleFavoriteRepo(repo) {
+            if (favorites.includes(repo)) {
+                favorites = favorites.filter(r => r !== repo);
+                showToast("تمت الإزالة من المفضلة");
+            } else {
+                favorites.push(repo);
+                showToast("تمت الإضافة إلى المفضلة ★");
+            }
+            localStorage.setItem("kholeif_fav_repos", JSON.stringify(favorites));
+            updateStats();
+            render();
+        }
+
+        // ================= DIRECT AUTOMATED VERCEL SYNC =================
+        async function runAutoSync(showNotification = true) {
+            const key = _getInternalKey();
+            directSyncVercelBtn.disabled = true;
+            syncBtnLabel.textContent = "جاري المزامنة...";
+            const icon = directSyncVercelBtn.querySelector("i");
+            if (icon) icon.className = "fa-solid fa-spinner fa-spin";
+
+            try {
+                const response = await fetch("https://api.vercel.com/v9/projects?limit=100", {
+                    headers: {
+                        "Authorization": `Bearer ${key}`
+                    }
+                });
+
+                if (!response.ok) throw new Error("تعذر الاتصال بخادم Vercel");
+
+                const data = await response.json();
+                const fetched = data.projects || [];
+                let addedCount = 0;
+
+                fetched.forEach(p => {
+                    const exists = allProjects.some(x => x.name.toLowerCase() === p.name.toLowerCase());
+                    const repoName = p.link ? `${p.link.org || 'meralmohamed121022-cyber'}/${p.link.repo || p.name}` : `meralmohamed121022-cyber/${p.name}`;
+                    
+                    if (!exists) {
+                        allProjects.unshift({
+                            name: p.name,
+                            title: p.name,
+                            account: "mos",
+                            cat: "general",
+                            icon: "fa-rocket",
+                            liveUrl: `https://${p.name}.vercel.app/`,
+                            repo: repoName,
+                            repoUrl: `https://github.com/${repoName}`,
+                            desc: "مشروع مستورد تلقائياً عبر مزامنة Vercel"
+                        });
+                        addedCount++;
+                    } else {
+                        // Update repo link if was missing
+                        const item = allProjects.find(x => x.name.toLowerCase() === p.name.toLowerCase());
+                        if (item && p.link && p.link.repo) {
+                            item.repo = repoName;
+                            item.repoUrl = `https://github.com/${repoName}`;
+                        }
+                    }
+                });
+
+                localStorage.setItem("kholeif_stored_projects", JSON.stringify(allProjects));
+                updateStats();
+                render();
+
+                if (showNotification) {
+                    if (addedCount > 0) {
+                        showToast(`تمت المزامنة بنجاح! تم اكتشاف وإضافة ${addedCount} مشروع جديد.`);
+                    } else {
+                        showToast("تم تحديث ومزامنة جميع المشاريع - أنت على آخر إصدار!");
+                    }
+                }
+            } catch (err) {
+                if (showNotification) {
+                    showToast("تنبيه: تعذر الاتصال بـ Vercel حالياً (تحقق من الاتصال بالإنترنت)");
+                }
+            } finally {
+                directSyncVercelBtn.disabled = false;
+                syncBtnLabel.textContent = "تحديث ومزامنة المشاريع";
+                if (icon) icon.className = "fa-solid fa-rotate";
+            }
+        }
+
+        directSyncVercelBtn.onclick = () => runAutoSync(true);
+
+        // ================= PASTE IMPORT PARSER =================
+        openPasteImportBtn.onclick = () => pasteModalOverlay.classList.add("active");
+        pasteCloseBtn.onclick = () => pasteModalOverlay.classList.remove("active");
+        cancelPasteBtn.onclick = () => pasteModalOverlay.classList.remove("active");
+        pasteModalOverlay.onclick = (e) => {
+            if (e.target === pasteModalOverlay) pasteModalOverlay.classList.remove("active");
+        };
+
+        startParseBtn.onclick = () => {
+            const rawText = pasteTextInput.value.trim();
+            if (!rawText) {
+                alert("يرجى لصق النص أولاً");
+                return;
+            }
+
+            const lines = rawText.split("\n");
+            let addedCount = 0;
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                const vercelMatch = line.match(/(https?:\/\/[a-zA-Z0-9\-_.]+\.vercel\.app)/);
+                if (vercelMatch) {
+                    const liveUrl = vercelMatch[1];
+                    const hostName = liveUrl.replace(/https?:\/\//, '').replace('.vercel.app', '').replace('/', '');
+                    
+                    let repoName = `meralmohamed121022-cyber/${hostName}`;
+                    let repoUrl = `https://github.com/${repoName}`;
+
+                    for (let j = Math.max(0, i - 3); j <= Math.min(lines.length - 1, i + 3); j++) {
+                        const gitMatch = lines[j].match(/([a-zA-Z0-9\-_.]+\/[a-zA-Z0-9\-_.]+)/);
+                        if (gitMatch && !lines[j].includes("vercel.com") && !lines[j].includes("http")) {
+                            repoName = gitMatch[1];
+                            repoUrl = `https://github.com/${repoName}`;
+                            break;
+                        }
+                    }
+
+                    const exists = allProjects.some(x => x.liveUrl.toLowerCase().includes(hostName.toLowerCase()));
+                    if (!exists) {
+                        allProjects.unshift({
+                            name: hostName,
+                            title: hostName,
+                            account: repoName.includes("depanto") ? "depanto" : "mos",
+                            cat: "general",
+                            icon: "fa-rocket",
+                            liveUrl: liveUrl.endsWith('/') ? liveUrl : `${liveUrl}/`,
+                            repo: repoName,
+                            repoUrl: repoUrl,
+                            desc: "مشروع مضاف عبر المستورد الذكي"
+                        });
+                        addedCount++;
+                    }
+                }
+            }
+
+            localStorage.setItem("kholeif_stored_projects", JSON.stringify(allProjects));
+            pasteModalOverlay.classList.remove("active");
+            pasteTextInput.value = "";
+            showToast(`تمت معالجة النص بنجاح وإضافة ${addedCount} مشروع جديد!`);
+            updateStats();
+            render();
+        };
+
+        // ================= COPY HELPER =================
+        function copyToClipboard(text, message) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(message);
+            }).catch(() => {
+                const temp = document.createElement("input");
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand("copy");
+                document.body.removeChild(temp);
+                showToast(message);
+            });
+        }
+
+        // Toast
+        let toastTimeout;
+        function showToast(msg) {
+            clearTimeout(toastTimeout);
+            toastMsg.textContent = msg;
+            toast.classList.add("show");
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2600);
+        }
+
+        // Search Input
+        searchInput.addEventListener("input", (e) => {
+            currentSearch = e.target.value;
+            render();
+        });
+
+        // Mode switch
+        modeGroupedBtn.onclick = () => {
+            currentMode = "grouped";
+            modeGroupedBtn.classList.add("active");
+            modeSingleBtn.classList.remove("active");
+            render();
+        };
+
+        modeSingleBtn.onclick = () => {
+            currentMode = "single";
+            modeSingleBtn.classList.add("active");
+            modeGroupedBtn.classList.remove("active");
+            render();
+        };
+
+        // Account Tabs
+        document.querySelectorAll(".acc-tab").forEach(tab => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll(".acc-tab").forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+                currentAccount = tab.getAttribute("data-account");
+                render();
+            });
+        });
+
+        // Category Chips
+        document.querySelectorAll(".filter-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+                chip.classList.add("active");
+                currentCategory = chip.getAttribute("data-cat");
+                render();
+            });
+        });
+
+        // Initial Boot
+        updateStats();
+        render();
+
+        // Silent auto-sync in background on launch
+        setTimeout(() => {
+            runAutoSync(false);
+        }, 1200);
+    </script>
+</body>
+</html>

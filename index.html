@@ -537,6 +537,48 @@
             transition: opacity 0.35s ease, visibility 0.35s ease;
         }
 
+        /* Favorites Quick-Jump Bar */
+        .fav-quick-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.85rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-color);
+        }
+        .fav-quick-label {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #b45309;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-right: 4px;
+        }
+        .fav-quick-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0.32rem 0.7rem;
+            border-radius: 9999px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .fav-quick-chip:hover {
+            background: #f59e0b;
+            color: #ffffff;
+            border-color: #f59e0b;
+            transform: translateY(-1px);
+        }
+
         /* Domain-Specific Git-Branch Preloader */
         .hub-preloader {
             position: fixed;
@@ -1306,12 +1348,85 @@
                 gap: 4px;
             }
             .projects-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.65rem;
             }
             .item-card {
                 min-width: 0;
-                padding: 1rem;
+                padding: 0.72rem;
+                border-radius: 14px;
+            }
+            .card-top {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.4rem;
+                margin-bottom: 0.5rem;
+            }
+            .card-top > div:last-child {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                width: 100%;
+            }
+            .card-title-group {
+                min-width: 0;
+                width: 100%;
+                gap: 0.45rem;
+            }
+            .card-title-group > div:last-child {
+                min-width: 0;
+                overflow: hidden;
+            }
+            .card-avatar {
+                width: 30px;
+                height: 30px;
+                border-radius: 9px;
+                font-size: 0.85rem;
+                flex-shrink: 0;
+            }
+            .card-main-title {
+                font-size: 0.82rem;
+                line-height: 1.25;
+                word-break: break-word;
+            }
+            .new-badge, .added-date-pill, .deploy-count-pill {
+                font-size: 0.62rem;
+                padding: 2px 6px;
+            }
+            .card-preview-box {
+                height: 86px;
+                margin-bottom: 0.5rem;
+                border-radius: 9px;
+            }
+            .card-preview-badge {
+                font-size: 0.58rem;
+                padding: 2px 6px;
+                top: 5px;
+                right: 5px;
+            }
+            .sub-deployments-list {
+                gap: 0.35rem;
+                margin-bottom: 0.5rem;
+            }
+            .sub-deploy-row {
+                padding: 0.28rem 0.45rem;
+                font-size: 0.68rem;
+            }
+            .sub-deploy-btn {
+                padding: 2px 6px;
+                font-size: 0.65rem;
+            }
+            .card-bottom-actions {
+                gap: 0.35rem;
+            }
+            .btn-view-details {
+                font-size: 0.7rem;
+                padding: 0.42rem 0.45rem;
+            }
+            .btn-direct-git {
+                width: 32px;
+                height: 32px;
+                font-size: 0.85rem;
             }
             .card-top, .card-title-group {
                 min-width: 0;
@@ -1475,6 +1590,9 @@
                     <i class="fa-solid fa-star"></i> Favorites Only
                 </button>
             </div>
+
+            <!-- Favorites Quick-Jump Boxes -->
+            <div class="fav-quick-bar" id="favQuickBar" style="display: none;"></div>
         </section>
 
         <!-- View Header Bar -->
@@ -2767,6 +2885,41 @@
             }
         }
 
+        function renderFavQuickBar() {
+            const bar = document.getElementById("favQuickBar");
+            if (!bar) return;
+            if (!favorites || favorites.length === 0) {
+                bar.style.display = "none";
+                bar.innerHTML = "";
+                return;
+            }
+            const allGroups = groupProjectsByRepo(allProjects);
+            const favGroups = favorites
+                .map(repoName => allGroups.find(g => g.repo === repoName))
+                .filter(Boolean);
+
+            if (favGroups.length === 0) {
+                bar.style.display = "none";
+                bar.innerHTML = "";
+                return;
+            }
+
+            bar.style.display = "flex";
+            bar.innerHTML = `<span class="fav-quick-label"><i class="fa-solid fa-star"></i> Quick Jump:</span>` +
+                favGroups.map(g => {
+                    const shortName = g.repo.includes("/") ? g.repo.split("/")[1] : g.repo;
+                    return `<button type="button" class="fav-quick-chip" data-jump-repo="${g.repo}" title="${g.repo}"><i class="fa-solid fa-bolt" style="font-size:0.65rem;"></i><span>${shortName}</span></button>`;
+                }).join("");
+
+            bar.querySelectorAll(".fav-quick-chip").forEach(btn => {
+                btn.onclick = () => {
+                    const repo = btn.getAttribute("data-jump-repo");
+                    const grp = allGroups.find(g => g.repo === repo);
+                    if (grp) openDetailsModal(grp);
+                };
+            });
+        }
+
         // Update Stats Counters
         function updateStats() {
             const grouped = groupProjectsByRepo(allProjects);
@@ -2774,6 +2927,7 @@
             statProjects.textContent = allProjects.length;
             statFav.textContent = favorites.length;
             renderAccountTabs();
+            renderFavQuickBar();
         }
 
         // Render UI

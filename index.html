@@ -579,6 +579,32 @@
             transform: translateY(-1px);
         }
 
+        .fav-sort-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 2px;
+            border-radius: 9999px;
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+            margin-right: 4px;
+        }
+        .fav-sort-btn {
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .fav-sort-btn.active {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
         /* Domain-Specific Git-Branch Preloader */
         .hub-preloader {
             position: fixed;
@@ -2890,6 +2916,8 @@
             }
         }
 
+        let favSortMode = localStorage.getItem("kholeif_fav_sort") || "alpha";
+
         function renderFavQuickBar() {
             const bar = document.getElementById("favQuickBar");
             if (!bar) return;
@@ -2899,9 +2927,18 @@
                 return;
             }
             const allGroups = groupProjectsByRepo(allProjects);
-            const favGroups = favorites
-                .map(repoName => allGroups.find(g => g.repo === repoName))
+            let favGroups = favorites
+                .map(repoName => allGroups.find(g => g.repo.toLowerCase() === String(repoName).toLowerCase()))
                 .filter(Boolean);
+
+            // Deduplicate if any
+            const seen = new Set();
+            favGroups = favGroups.filter(g => {
+                const k = g.repo.toLowerCase();
+                if (seen.has(k)) return false;
+                seen.add(k);
+                return true;
+            });
 
             if (favGroups.length === 0) {
                 bar.style.display = "none";
@@ -2909,17 +2946,38 @@
                 return;
             }
 
+            if (favSortMode === "alpha") {
+                favGroups.sort((a, b) => {
+                    const aName = (a.repo.includes("/") ? a.repo.split("/")[1] : a.repo).toLowerCase();
+                    const bName = (b.repo.includes("/") ? b.repo.split("/")[1] : b.repo).toLowerCase();
+                    return aName.localeCompare(bName);
+                });
+            }
+
             bar.style.display = "flex";
-            bar.innerHTML = `<span class="fav-quick-label"><i class="fa-solid fa-star"></i> Quick Jump:</span>` +
-                favGroups.map(g => {
-                    const shortName = g.repo.includes("/") ? g.repo.split("/")[1] : g.repo;
-                    return `<button type="button" class="fav-quick-chip" data-jump-repo="${g.repo}" title="${g.repo}"><i class="fa-solid fa-bolt" style="font-size:0.65rem;"></i><span>${shortName}</span></button>`;
-                }).join("");
+            bar.innerHTML = `
+                <span class="fav-quick-label"><i class="fa-solid fa-star"></i> Quick Jump:</span>
+                <div class="fav-sort-group" role="group" aria-label="Sort Favorites">
+                    <button type="button" class="fav-sort-btn ${favSortMode === 'alpha' ? 'active' : ''}" data-fav-sort="alpha">A–Z</button>
+                    <button type="button" class="fav-sort-btn ${favSortMode === 'recent' ? 'active' : ''}" data-fav-sort="recent">Recent ★</button>
+                </div>
+            ` + favGroups.map(g => {
+                const shortName = g.repo.includes("/") ? g.repo.split("/")[1] : g.repo;
+                return `<button type="button" class="fav-quick-chip" data-jump-repo="${g.repo}" title="${g.repo}"><i class="fa-solid fa-bolt" style="font-size:0.65rem;"></i><span>${shortName}</span></button>`;
+            }).join("");
+
+            bar.querySelectorAll(".fav-sort-btn").forEach(btn => {
+                btn.onclick = () => {
+                    favSortMode = btn.getAttribute("data-fav-sort");
+                    localStorage.setItem("kholeif_fav_sort", favSortMode);
+                    renderFavQuickBar();
+                };
+            });
 
             bar.querySelectorAll(".fav-quick-chip").forEach(btn => {
                 btn.onclick = () => {
                     const repo = btn.getAttribute("data-jump-repo");
-                    const grp = allGroups.find(g => g.repo === repo);
+                    const grp = allGroups.find(g => g.repo.toLowerCase() === repo.toLowerCase());
                     if (grp) openDetailsModal(grp);
                 };
             });
@@ -3154,6 +3212,9 @@
                                     </div>
                                 </div>
                             </div>
+                            <button class="favorite-btn ${favorites.includes(p.repo) ? 'favorited' : ''}" style="background:none; border:none; cursor:pointer; color: ${favorites.includes(p.repo) ? '#eab308' : '#cbd5e1'}; font-size: 1.15rem;" onclick="event.stopPropagation(); toggleFavoriteRepo('${p.repo}')">
+                                <i class="fa-${favorites.includes(p.repo) ? 'solid' : 'regular'} fa-star"></i>
+                            </button>
                         </div>
 
                         <!-- Live Demo Preview (Vercel Style) -->
@@ -3289,11 +3350,12 @@
 
         // Favorites toggle (Local + Cloud Sync)
         function toggleFavoriteRepo(repo) {
-            if (favorites.includes(repo)) {
-                favorites = favorites.filter(r => r !== repo);
+            const exists = favorites.some(r => String(r).toLowerCase() === String(repo).toLowerCase());
+            if (exists) {
+                favorites = favorites.filter(r => String(r).toLowerCase() !== String(repo).toLowerCase());
                 showToast("Removed from Favorites ★");
             } else {
-                favorites.push(repo);
+                favorites.unshift(repo);
                 showToast("Saved to Cloud Favorites ★");
             }
             localStorage.setItem("kholeif_fav_repos", JSON.stringify(favorites));

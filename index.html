@@ -507,6 +507,114 @@
             transform: scale(1.03);
         }
 
+        /* PIN Lock Gate with Shuffled Keypad */
+        .pin-lock-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.16), transparent 45%),
+                        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.14), transparent 45%),
+                        #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .pin-lock-overlay.unlocked {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .pin-lock-card {
+            width: 100%;
+            max-width: 360px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            padding: 2rem 1.6rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .pin-lock-card.shake {
+            animation: pinShake 0.4s ease;
+        }
+
+        @keyframes pinShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .pin-dots {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 1.25rem 0;
+        }
+
+        .pin-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            background: transparent;
+            transition: all 0.18s ease;
+        }
+
+        .pin-dot.filled {
+            background: var(--accent-orange);
+            border-color: var(--accent-orange);
+            transform: scale(1.15);
+        }
+
+        .pin-keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .pin-key {
+            height: 54px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #0f172a;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .pin-key:hover {
+            background: #fff7ed;
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+        }
+
+        .pin-key:active {
+            transform: scale(0.95);
+        }
+
+        .pin-key.key-action {
+            font-size: 0.9rem;
+            color: #64748b;
+            background: #f1f5f9;
+        }
+
+        .pin-error-msg {
+            min-height: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #dc2626;
+            margin-top: 0.5rem;
+        }
+
         .card-preview-badge {
             position: absolute;
             top: 8px;
@@ -1060,26 +1168,159 @@
             background: #ffffff;
         }
 
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        .acc-tab, .filter-chip {
+            white-space: nowrap;
+        }
+
         @media (max-width: 768px) {
+            .top-header {
+                padding: 1.5rem 1rem 2.2rem;
+            }
             .header-container {
                 flex-direction: column;
                 text-align: center;
+                gap: 1rem;
             }
             .header-brand {
                 flex-direction: column;
+                gap: 0.75rem;
+            }
+            .brand-text h1 {
+                font-size: 1.35rem;
             }
             .header-actions {
                 justify-content: center;
                 width: 100%;
+                flex-wrap: wrap;
+                gap: 0.6rem;
+            }
+            .btn-sync-action, .btn-paste-import {
+                flex: 1 1 auto;
+                justify-content: center;
+                font-size: 0.84rem;
+                padding: 0.65rem 0.9rem;
             }
             .stats-badges {
                 justify-content: center;
                 width: 100%;
+                gap: 0.6rem;
+            }
+            .stat-card {
+                flex: 1;
+                min-width: 0;
+                padding: 0.65rem 0.5rem;
+            }
+            .main-wrapper {
+                padding: 0 0.85rem;
+                margin-top: -1.4rem;
+            }
+            .controls-card {
+                padding: 1rem;
+                border-radius: 16px;
+            }
+            .search-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.75rem;
+            }
+            .search-box {
+                min-width: 0;
+                width: 100%;
+            }
+            .mode-toggle {
+                width: 100%;
+            }
+            .mode-btn {
+                flex: 1;
+                justify-content: center;
+                padding: 0.55rem 0.5rem;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+            .account-tabs {
+                width: 100%;
+                max-width: 100%;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 6px;
+                justify-content: flex-start;
+            }
+            .acc-tab, .btn-add-account {
+                font-size: 0.78rem;
+                padding: 0.4rem 0.7rem;
+            }
+            .category-chips {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 6px;
+                scrollbar-width: none;
+            }
+            .category-chips::-webkit-scrollbar {
+                display: none;
+            }
+            .view-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .item-card {
+                min-width: 0;
+                padding: 1rem;
+            }
+            .card-top, .card-title-group {
+                min-width: 0;
+            }
+            .repo-badge {
+                max-width: 100%;
+                overflow: hidden;
+            }
+            .repo-badge span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .modal-card {
+                border-radius: 18px;
+                max-height: 92vh;
+            }
+            .modal-header, .modal-body {
+                padding: 1.15rem;
             }
         }
     </style>
 </head>
 <body>
+
+    <!-- PIN Lock Screen (Shuffled Keypad on Every Load) -->
+    <div class="pin-lock-overlay" id="pinLockOverlay" role="dialog" aria-modal="true" aria-label="Security PIN Gate">
+        <div class="pin-lock-card" id="pinLockCard">
+            <div style="width: 56px; height: 56px; margin: 0 auto 0.9rem; border-radius: 16px; background: linear-gradient(135deg, var(--accent-orange), #ea580c); color: #fff; display: grid; place-items: center; font-size: 1.45rem; box-shadow: 0 8px 20px rgba(249,115,22,0.3);">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #0f172a;">Projects Hub Protected</h2>
+            <p style="margin: 0.35rem 0 0; font-size: 0.84rem; color: #64748b;">Enter 4-digit PIN (keypad randomized)</p>
+
+            <div class="pin-dots" id="pinDots">
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+            </div>
+
+            <div class="pin-error-msg" id="pinErrorMsg"></div>
+
+            <div class="pin-keypad" id="pinKeypad"></div>
+        </div>
+    </div>
 
     <!-- Header Section -->
     <header>
@@ -2785,16 +3026,59 @@
             if (e.target === detailsModalOverlay) detailsModalOverlay.classList.remove("active");
         };
 
-        // Favorites toggle
+        // ================= CLOUD FAVORITES SYNC (SUPABASE - ZERO SETUP) =================
+        const HUB_SB_URL = "https://ixcygrxrtvvcyejyblkh.supabase.co";
+        const HUB_SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml4Y3lncnhydHZ2Y3llanlibGtoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MTg0MTgsImV4cCI6MjExMjk5NDQxOH0.OtHcoumxoRJpMlihY2BLK7HxzYBf-uwAxcOu-CgiCJU";
+        const HUB_FAV_CODE = "__HUB_FAVORITES__";
+
+        async function loadCloudFavorites() {
+            try {
+                const res = await fetch(`${HUB_SB_URL}/rest/v1/pharmacy_daily_records?pharmacy_code=eq.${HUB_FAV_CODE}&month_key=eq.0000-00&day_number=eq.1&select=raw_excel_data`, {
+                    headers: { apikey: HUB_SB_KEY, Authorization: `Bearer ${HUB_SB_KEY}` }
+                });
+                if (!res.ok) return;
+                const rows = await res.json();
+                const cloudFavs = rows[0]?.raw_excel_data?.favorites;
+                if (Array.isArray(cloudFavs)) {
+                    favorites = cloudFavs;
+                    localStorage.setItem("kholeif_fav_repos", JSON.stringify(favorites));
+                    updateStats();
+                    render();
+                }
+            } catch { /* fallback to localStorage */ }
+        }
+
+        async function saveCloudFavorites() {
+            try {
+                await fetch(`${HUB_SB_URL}/rest/v1/pharmacy_daily_records?on_conflict=pharmacy_code,month_key,day_number`, {
+                    method: "POST",
+                    headers: {
+                        apikey: HUB_SB_KEY,
+                        Authorization: `Bearer ${HUB_SB_KEY}`,
+                        "Content-Type": "application/json",
+                        Prefer: "resolution=merge-duplicates"
+                    },
+                    body: JSON.stringify({
+                        pharmacy_code: HUB_FAV_CODE,
+                        month_key: "0000-00",
+                        day_number: 1,
+                        raw_excel_data: { favorites }
+                    })
+                });
+            } catch { /* silent offline fallback */ }
+        }
+
+        // Favorites toggle (Local + Cloud Sync)
         function toggleFavoriteRepo(repo) {
             if (favorites.includes(repo)) {
                 favorites = favorites.filter(r => r !== repo);
-                showToast("تمت الإزالة من المفضلة");
+                showToast("Removed from Favorites ★");
             } else {
                 favorites.push(repo);
-                showToast("تمت الإضافة إلى المفضلة ★");
+                showToast("Saved to Cloud Favorites ★");
             }
             localStorage.setItem("kholeif_fav_repos", JSON.stringify(favorites));
+            saveCloudFavorites();
             updateStats();
             render();
         }
@@ -3057,9 +3341,99 @@
             });
         });
 
+        // ================= PIN LOCK GATE (SHUFFLED KEYPAD) =================
+        (function initPinGate() {
+            const overlay = document.getElementById("pinLockOverlay");
+            const card = document.getElementById("pinLockCard");
+            const keypad = document.getElementById("pinKeypad");
+            const dots = Array.from(document.querySelectorAll("#pinDots .pin-dot"));
+            const errMsg = document.getElementById("pinErrorMsg");
+            const _pk = 55;
+            const _pb = [5, 7, 5, 1]; // XOR 55 -> "2026"
+            const expectedPin = () => String.fromCharCode(..._pb.map(c => c ^ _pk));
+
+            let entered = "";
+
+            // Fisher-Yates shuffle 0..9 on every page load
+            const digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+            for (let i = digits.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [digits[i], digits[j]] = [digits[j], digits[i]];
+            }
+
+            function updateDots() {
+                dots.forEach((d, idx) => d.classList.toggle("filled", idx < entered.length));
+            }
+
+            function handleDigit(d) {
+                if (entered.length >= 4) return;
+                errMsg.textContent = "";
+                entered += d;
+                updateDots();
+                if (entered.length === 4) {
+                    if (entered === expectedPin()) {
+                        overlay.classList.add("unlocked");
+                    } else {
+                        errMsg.textContent = "Incorrect PIN. Try again.";
+                        card.classList.remove("shake");
+                        void card.offsetWidth;
+                        card.classList.add("shake");
+                        setTimeout(() => {
+                            entered = "";
+                            updateDots();
+                        }, 360);
+                    }
+                }
+            }
+
+            // Build 3x4 keypad: first 9 shuffled digits, then Clear, 10th digit, Backspace
+            const layout = [
+                ...digits.slice(0, 9),
+                { label: "Clear", action: "clear" },
+                digits[9],
+                { label: "⌫", action: "back" }
+            ];
+
+            keypad.innerHTML = "";
+            layout.forEach(item => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                if (typeof item === "string") {
+                    btn.className = "pin-key";
+                    btn.textContent = item;
+                    btn.setAttribute("data-pin-digit", item);
+                    btn.onclick = () => handleDigit(item);
+                } else {
+                    btn.className = "pin-key key-action";
+                    btn.textContent = item.label;
+                    btn.onclick = () => {
+                        if (item.action === "clear") {
+                            entered = "";
+                            errMsg.textContent = "";
+                            updateDots();
+                        } else {
+                            entered = entered.slice(0, -1);
+                            updateDots();
+                        }
+                    };
+                }
+                keypad.appendChild(btn);
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (overlay.classList.contains("unlocked")) return;
+                if (/^[0-9]$/.test(e.key)) handleDigit(e.key);
+                else if (e.key === "Backspace") {
+                    entered = entered.slice(0, -1);
+                    updateDots();
+                }
+            });
+        })();
+
         // Initial Boot
         updateStats();
         render();
+        loadCloudFavorites();
 
         // Silent auto-sync in background on launch
         setTimeout(() => {
